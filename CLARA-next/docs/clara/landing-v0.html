@@ -1,0 +1,1587 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CLARA — Contratos en Lenguaje Real y Abierto</title>
+  <meta name="description" content="CLARA traduce los contratos del SECOP a lenguaje que cualquier ciudadano entiende. Hackathon Colombia 5.0 · Equipo Syntax Error." />
+
+  <!-- Google Fonts (substitutes for Hex design system) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,200;0,300;0,400;0,500;1,200&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <style>
+    /* ───────────────────────────── Hex tokens ───────────────────────────── */
+    :root {
+      --color-canvas-white: #fffcfc;
+      --color-obsidian-ink: #01011b;
+      --color-eggplant-gray: #31263b;
+      --color-charcoal-grey: #14141c;
+      --color-cement-gray: #717a94;
+      --color-dusk-violet: #43394c;
+      --color-platinum-mist: #ecedf2;
+      --color-slate-cloud: #dbd7da;
+      --color-minsk-violet: #473982;
+      --color-indigo-punch: #6f63b7;
+      --color-lavender-field: #9e91d6;
+      --color-rose-quartz: #f5c0c0;
+      --color-sunset: #cd5973;
+
+      --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+      --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-meta: 'Lato', ui-sans-serif, system-ui, sans-serif;
+
+      --page-max: 1200px;
+      --section-gap: 96px;
+
+      --shadow-card: rgba(49, 38, 59, 0.22) 0px 0px 0px 1px,
+                     rgba(49, 38, 59, 0.09) 0px 103px 103px 0px,
+                     rgba(49, 38, 59, 0.10) 0px 26px 57px 0px;
+      --shadow-card-hover: rgba(49, 38, 59, 0.28) 0px 0px 0px 1px,
+                           rgba(49, 38, 59, 0.14) 0px 26px 57px 0px;
+      --shadow-subtle: rgba(71, 57, 130, 0.12) 0px 0px 0px 1px inset;
+      --shadow-violet-ring: rgba(71, 57, 130, 0.18) 0px 0px 0px 4px;
+    }
+
+    /* ───────────────────────────── Reset ───────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--color-canvas-white);
+      color: var(--color-obsidian-ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    ::selection { background: var(--color-minsk-violet); color: var(--color-canvas-white); }
+
+    /* ───────────────────────────── Layout ───────────────────────────── */
+    .container {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section { padding: var(--section-gap) 0; position: relative; }
+
+    /* ───────────────────────────── Header ───────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 252, 252, 0.72);
+      border-bottom: 1px solid transparent;
+      transition: border-color 240ms ease, background 240ms ease;
+    }
+    .nav.scrolled {
+      border-bottom-color: rgba(49, 38, 59, 0.10);
+      background: rgba(255, 252, 252, 0.88);
+    }
+    .nav-inner {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 32px; height: 32px; object-fit: contain; }
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: -0.025em;
+      color: var(--color-obsidian-ink);
+    }
+    .brand-tag {
+      font-family: var(--font-meta);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-cement-gray);
+      border-left: 1px solid var(--color-slate-cloud);
+      padding-left: 12px;
+      margin-left: 4px;
+    }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-eggplant-gray);
+      transition: color 200ms ease;
+    }
+    .nav-links a:hover { color: var(--color-minsk-violet); }
+    .nav-cta {
+      padding: 9px 16px;
+      border: 1px solid var(--color-eggplant-gray);
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-obsidian-ink);
+      background: transparent;
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+    .nav-cta:hover {
+      background: var(--color-obsidian-ink);
+      color: var(--color-canvas-white);
+      border-color: var(--color-obsidian-ink);
+    }
+    .nav-toggle { display: none; background: none; border: none; padding: 6px; }
+    @media (max-width: 820px) {
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; align-items: stretch; background: var(--color-canvas-white); padding: 12px 24px 24px; border-bottom: 1px solid rgba(49, 38, 59, 0.10); }
+      .nav-links.open { display: flex; }
+      .nav-links a, .nav-links .nav-cta { padding: 12px 0; text-align: left; }
+      .nav-cta { width: 100%; text-align: center; padding: 12px; }
+      .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .brand-tag { display: none; }
+    }
+
+    /* ───────────────────────────── Hero ───────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 120px;
+      padding-bottom: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    #tsparticles {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 720px; height: 720px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(158, 145, 214, 0.18) 0%, rgba(158, 145, 214, 0) 70%);
+      top: -120px; right: -180px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-glow.alt {
+      width: 560px; height: 560px;
+      background: radial-gradient(circle, rgba(245, 192, 192, 0.14) 0%, rgba(245, 192, 192, 0) 70%);
+      top: auto; bottom: -160px; left: -120px; right: auto;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 6px;
+      border: 1px solid rgba(49, 38, 59, 0.18);
+      border-radius: 9999px;
+      font-family: var(--font-meta);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-eggplant-gray);
+      margin-bottom: 32px;
+      background: rgba(255, 252, 252, 0.7);
+      backdrop-filter: blur(8px);
+    }
+    .hero-eyebrow .dot {
+      width: 18px; height: 18px;
+      border-radius: 9999px;
+      background: var(--color-minsk-violet);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--color-canvas-white);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 200;
+      font-size: clamp(40px, 7vw, 88px);
+      line-height: 1.08;
+      letter-spacing: -0.024em;
+      color: var(--color-obsidian-ink);
+      margin: 0 0 28px;
+      min-height: 1.2em;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      background: linear-gradient(45deg, var(--color-minsk-violet), var(--color-sunset));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .typed-cursor {
+      color: var(--color-minsk-violet);
+      font-weight: 200;
+      opacity: 1;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-sub {
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--color-dusk-violet);
+      max-width: 680px;
+      margin: 0 auto 40px;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub strong { color: var(--color-obsidian-ink); font-weight: 600; }
+
+    .hero-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      background: var(--color-obsidian-ink);
+      color: var(--color-canvas-white);
+      border: 1px solid var(--color-obsidian-ink);
+      border-radius: 3px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-violet-ring);
+      background: var(--color-eggplant-gray);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      background: transparent;
+      color: var(--color-obsidian-ink);
+      border: 1px solid var(--color-eggplant-gray);
+      border-radius: 3px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 220ms ease, color 220ms ease;
+    }
+    .btn-ghost:hover {
+      background: var(--color-platinum-mist);
+    }
+
+    .hero-meta {
+      margin-top: 64px;
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      font-family: var(--font-meta);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-cement-gray);
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-meta span::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 9999px;
+      background: var(--color-minsk-violet);
+    }
+
+    /* ───────────────────────────── Section heads ───────────────────────────── */
+    .section-eyebrow {
+      font-family: var(--font-meta);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-minsk-violet);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-eyebrow::before {
+      content: "";
+      width: 28px; height: 1px;
+      background: var(--color-minsk-violet);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 200;
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.12;
+      letter-spacing: -0.022em;
+      color: var(--color-obsidian-ink);
+      margin: 0 0 20px;
+      max-width: 800px;
+    }
+    .section-lead {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--color-dusk-violet);
+      max-width: 680px;
+      margin: 0 0 56px;
+    }
+
+    /* ───────────────────────────── Problema ───────────────────────────── */
+    #problema { background: var(--color-canvas-white); }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 920px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .compare-arrow { transform: rotate(90deg); margin: 0 auto; }
+    }
+    .doc-card {
+      background: var(--color-canvas-white);
+      border-radius: 6px;
+      padding: 28px 28px 24px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .doc-card.before { background: #fafafd; }
+    .doc-card.after { border-top: 3px solid var(--color-minsk-violet); }
+    .doc-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      font-family: var(--font-meta);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      margin-bottom: 18px;
+    }
+    .doc-tag.before {
+      background: rgba(113, 122, 148, 0.12);
+      color: var(--color-eggplant-gray);
+    }
+    .doc-tag.after {
+      background: rgba(71, 57, 130, 0.10);
+      color: var(--color-minsk-violet);
+    }
+    .doc-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-cement-gray);
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+    .doc-title {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--color-charcoal-grey);
+      margin: 0 0 14px;
+    }
+    .legalese {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--color-dusk-violet);
+      background: rgba(236, 237, 242, 0.55);
+      padding: 18px;
+      border-radius: 6px;
+      border-left: 2px solid var(--color-slate-cloud);
+    }
+    .legalese mark {
+      background: rgba(245, 192, 192, 0.45);
+      color: var(--color-charcoal-grey);
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .plain {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--color-obsidian-ink);
+    }
+    .plain p + p { margin-top: 12px; }
+    .plain .signal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-meta);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-canvas-white);
+      background: var(--color-minsk-violet);
+      padding: 4px 9px;
+      border-radius: 9999px;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .compare-arrow {
+      align-self: center;
+      width: 56px; height: 56px;
+      border-radius: 9999px;
+      background: var(--color-canvas-white);
+      box-shadow: var(--shadow-card);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--color-minsk-violet);
+    }
+
+    /* ───────────────────────────── KPIs ───────────────────────────── */
+    #datos { background: var(--color-platinum-mist); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+    @media (max-width: 920px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi {
+      background: var(--color-canvas-white);
+      border-radius: 6px;
+      padding: 26px 22px 22px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: var(--color-minsk-violet);
+      opacity: 0.85;
+    }
+    .kpi-value {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(36px, 4.5vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--color-obsidian-ink);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .kpi-value .unit {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--color-eggplant-gray);
+    }
+    .kpi-label {
+      margin-top: 14px;
+      font-family: var(--font-meta);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-cement-gray);
+    }
+    .kpi-detail {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--color-dusk-violet);
+      line-height: 1.45;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+    @media (max-width: 920px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: var(--color-canvas-white);
+      border-radius: 6px;
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+    .chart-card h3 {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--color-charcoal-grey);
+      margin: 0 0 4px;
+    }
+    .chart-card p {
+      font-size: 13px;
+      color: var(--color-dusk-violet);
+      margin: 0 0 18px;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      height: 280px;
+    }
+    .data-source {
+      margin-top: 32px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-cement-gray);
+      text-align: right;
+    }
+
+    /* ───────────────────────────── Señales ───────────────────────────── */
+    #senales { background: var(--color-canvas-white); }
+    .signal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 920px) { .signal-grid { grid-template-columns: 1fr; } }
+
+    .signal-card {
+      background: var(--color-canvas-white);
+      border-radius: 6px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: transform 320ms ease, box-shadow 320ms ease;
+      cursor: pointer;
+    }
+    .signal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover), var(--shadow-violet-ring);
+    }
+    .signal-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--color-minsk-violet);
+      margin-bottom: 18px;
+    }
+    .signal-icon {
+      width: 44px; height: 44px;
+      border-radius: 9999px;
+      background: rgba(71, 57, 130, 0.08);
+      color: var(--color-minsk-violet);
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .signal-name {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--color-obsidian-ink);
+      margin: 0 0 12px;
+    }
+    .signal-desc {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--color-dusk-violet);
+      margin: 0 0 22px;
+    }
+    .signal-example {
+      margin-top: auto;
+      padding: 16px;
+      background: var(--color-platinum-mist);
+      border-radius: 6px;
+      border-left: 2px solid var(--color-minsk-violet);
+    }
+    .signal-example .ex-label {
+      font-family: var(--font-meta);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-cement-gray);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .signal-example .ex-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--color-charcoal-grey);
+    }
+    .signal-example .ex-text strong {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--color-minsk-violet);
+      font-weight: 500;
+    }
+    .signal-detail {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 360ms ease, opacity 280ms ease, margin 280ms ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+    .signal-card.open .signal-detail {
+      max-height: 320px;
+      opacity: 1;
+      margin-top: 18px;
+    }
+    .signal-detail-inner {
+      padding-top: 18px;
+      border-top: 1px solid var(--color-slate-cloud);
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--color-dusk-violet);
+    }
+    .signal-detail-inner code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--color-platinum-mist);
+      padding: 1px 6px;
+      border-radius: 3px;
+      color: var(--color-charcoal-grey);
+    }
+    .signal-toggle {
+      margin-top: 16px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-minsk-violet);
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .signal-toggle .chev { transition: transform 280ms ease; }
+    .signal-card.open .signal-toggle .chev { transform: rotate(180deg); }
+
+    /* ───────────────────────────── Cómo funciona ───────────────────────────── */
+    #flujo { background: var(--color-platinum-mist); }
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 920px) { .timeline { grid-template-columns: 1fr; } }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 30px; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-slate-cloud) 8%, var(--color-slate-cloud) 92%, transparent);
+      transform-origin: left center;
+    }
+    @media (max-width: 920px) {
+      .timeline::before {
+        top: 0; bottom: 0; left: 30px; right: auto;
+        width: 1px; height: auto;
+        background: linear-gradient(180deg, transparent, var(--color-slate-cloud) 8%, var(--color-slate-cloud) 92%, transparent);
+      }
+    }
+    .step {
+      position: relative;
+      background: var(--color-canvas-white);
+      border-radius: 6px;
+      padding: 26px 22px 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-num {
+      width: 38px; height: 38px;
+      border-radius: 9999px;
+      background: var(--color-obsidian-ink);
+      color: var(--color-canvas-white);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-top: -52px;
+      box-shadow: 0 0 0 6px var(--color-platinum-mist);
+    }
+    @media (max-width: 920px) { .step-num { margin-top: 0; } }
+    .step-icon {
+      width: 36px; height: 36px;
+      color: var(--color-minsk-violet);
+    }
+    .step-name {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+      color: var(--color-obsidian-ink);
+      margin: 0;
+    }
+    .step-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--color-dusk-violet);
+      margin: 0;
+    }
+    .step-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-minsk-violet);
+      letter-spacing: 0.05em;
+    }
+
+    /* ───────────────────────────── Personas ───────────────────────────── */
+    #personas { background: var(--color-canvas-white); }
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 920px) { .persona-grid { grid-template-columns: 1fr; } }
+
+    .persona {
+      background: var(--color-canvas-white);
+      border-radius: 6px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      transition: transform 280ms ease;
+    }
+    .persona:hover { transform: translateY(-4px); }
+    .persona::after {
+      content: "";
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 200px; height: 200px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(71, 57, 130, 0.08) 0%, rgba(71, 57, 130, 0) 70%);
+      transition: transform 600ms ease;
+    }
+    .persona:hover::after { transform: scale(1.4); }
+    .persona-avatar {
+      width: 56px; height: 56px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--color-lavender-field), var(--color-minsk-violet));
+      color: var(--color-canvas-white);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 18px;
+    }
+    .persona-avatar.b { background: linear-gradient(135deg, var(--color-rose-quartz), var(--color-sunset)); }
+    .persona-avatar.c { background: linear-gradient(135deg, var(--color-cement-gray), var(--color-eggplant-gray)); }
+    .persona-name {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 4px;
+      color: var(--color-obsidian-ink);
+    }
+    .persona-role {
+      font-family: var(--font-meta);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-cement-gray);
+      margin-bottom: 16px;
+    }
+    .persona-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--color-charcoal-grey);
+      margin: 0 0 16px;
+      position: relative;
+      padding-left: 16px;
+    }
+    .persona-quote::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 6px; bottom: 6px;
+      width: 2px;
+      background: var(--color-minsk-violet);
+    }
+    .persona-need {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--color-dusk-violet);
+      margin: 0;
+    }
+
+    /* ───────────────────────────── Footer ───────────────────────────── */
+    footer {
+      background: var(--color-obsidian-ink);
+      color: var(--color-canvas-white);
+      padding: 96px 0 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    footer::before {
+      content: "";
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 500px; height: 500px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(158, 145, 214, 0.10) 0%, rgba(158, 145, 214, 0) 70%);
+    }
+    .footer-inner { position: relative; z-index: 1; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 64px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255, 252, 252, 0.10);
+    }
+    @media (max-width: 820px) { .footer-top { grid-template-columns: 1fr; gap: 48px; } }
+    .footer-brand {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 24px;
+    }
+    .footer-brand img {
+      width: 38px; height: 38px;
+      filter: brightness(1.4) contrast(0.9);
+    }
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: -0.025em;
+    }
+    .footer-tag {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 22px;
+      line-height: 1.45;
+      letter-spacing: -0.018em;
+      color: rgba(255, 252, 252, 0.85);
+      margin: 0 0 24px;
+      max-width: 480px;
+    }
+    .footer-mission {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 252, 252, 0.55);
+      max-width: 460px;
+    }
+
+    .team-title {
+      font-family: var(--font-meta);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-lavender-field);
+      margin-bottom: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .team-title::before {
+      content: "";
+      width: 28px; height: 1px;
+      background: var(--color-lavender-field);
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .team-member {
+      padding: 18px;
+      border: 1px solid rgba(255, 252, 252, 0.12);
+      border-radius: 6px;
+      transition: border-color 240ms ease, background 240ms ease;
+    }
+    .team-member:hover {
+      border-color: rgba(158, 145, 214, 0.5);
+      background: rgba(158, 145, 214, 0.06);
+    }
+    .team-name {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0 0 4px;
+      color: var(--color-canvas-white);
+    }
+    .team-role {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-lavender-field);
+    }
+
+    .footer-bottom {
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--font-meta);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 252, 252, 0.45);
+    }
+    .footer-bottom .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 252, 252, 0.12);
+      border-radius: 9999px;
+    }
+    .footer-bottom .badge::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 9999px;
+      background: var(--color-lavender-field);
+    }
+
+    /* ───────────────────────────── AOS overrides (subtle) ───────────────────────────── */
+    [data-aos] { transition-property: transform, opacity; }
+  </style>
+</head>
+<body>
+
+  <!-- ───────────────────────────── NAV ───────────────────────────── -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <img src="escudo.png" alt="Escudo de Colombia" />
+        <span class="brand-name">CLARA</span>
+        <span class="brand-tag">Contratos en Lenguaje Real y Abierto</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+        <i data-lucide="menu" style="width:22px;height:22px;color:var(--color-obsidian-ink)"></i>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#problema">El problema</a>
+        <a href="#datos">Datos</a>
+        <a href="#senales">Señales</a>
+        <a href="#flujo">Cómo funciona</a>
+        <a href="#personas">Para quién</a>
+        <a href="#flujo" class="nav-cta">Ver demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ───────────────────────────── HERO ───────────────────────────── -->
+  <section id="hero">
+    <div id="tsparticles"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow alt"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-eyebrow" data-aos="fade-down" data-aos-delay="50">
+        <span class="dot">C</span>
+        Hackathon Colombia 5.0 · Equipo Syntax Error
+      </div>
+
+      <h1 class="hero-title">
+        <span id="typed"></span><span class="typed-cursor" id="cursor">|</span>
+      </h1>
+
+      <p class="hero-sub" data-aos="fade-up" data-aos-delay="200">
+        <strong>CLARA</strong> traduce los contratos del SECOP a lenguaje que cualquier ciudadano entiende. Te muestra los riesgos, los compara con tus vecinos y te entrega una <em>ruta de acción</em> concreta.
+      </p>
+
+      <div class="hero-actions" data-aos="fade-up" data-aos-delay="350">
+        <a href="#flujo" class="btn-primary">
+          Ver cómo funciona
+          <i data-lucide="arrow-down" style="width:16px;height:16px"></i>
+        </a>
+        <a href="#problema" class="btn-ghost">
+          Por qué importa
+          <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </a>
+      </div>
+
+      <div class="hero-meta" data-aos="fade-up" data-aos-delay="500">
+        <span>SECOP II en vivo</span>
+        <span>47.128 contratos analizados</span>
+        <span>Santander · Snapshot 2026-05-06</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── PROBLEMA ───────────────────────────── -->
+  <section id="problema">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">El problema</div>
+        <h2 class="section-title">Los contratos públicos están escritos para que <em style="font-style:italic;color:var(--color-minsk-violet)">nadie</em> los entienda.</h2>
+        <p class="section-lead">
+          El SECOP II publica cada contrato del Estado, pero el lenguaje jurídico vuelve invisible lo que pasa con tu plata. CLARA toma el texto crudo y lo reescribe en español plano — sin perder lo importante, marcando lo que vale la pena revisar.
+        </p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="doc-card before" data-aos="fade-right">
+          <span class="doc-tag before">
+            <i data-lucide="file-text" style="width:12px;height:12px"></i>
+            Texto SECOP original
+          </span>
+          <div class="doc-meta">CONTRATO 2026-PS-00712 · Alcaldía Municipal · Modalidad: Contratación Directa</div>
+          <div class="doc-title">Objeto del contrato</div>
+          <div class="legalese">
+            "Prestar servicios <mark>profesionales de apoyo a la gestión</mark> en actividades inherentes al fortalecimiento institucional, acompañamiento técnico y demás <mark>actuaciones que se requieran</mark> por parte de la entidad contratante en el marco del <mark>cumplimiento de los objetivos misionales</mark>, conforme a los lineamientos establecidos por el supervisor designado."
+          </div>
+        </div>
+
+        <div class="compare-arrow" data-aos="zoom-in" data-aos-delay="200">
+          <i data-lucide="arrow-right" style="width:22px;height:22px"></i>
+        </div>
+
+        <div class="doc-card after" data-aos="fade-left">
+          <span class="doc-tag after">
+            <i data-lucide="sparkles" style="width:12px;height:12px"></i>
+            CLARA · lenguaje plano
+          </span>
+          <div class="doc-meta">$48.700.000 COP · 6 meses · 1 contratista</div>
+          <div class="doc-title">Qué pasa con esta plata</div>
+          <div class="plain">
+            <p>La alcaldía contrató a una persona por <strong>$48.7 millones</strong> para "ayudar con tareas de la entidad" — pero el contrato <strong>no dice qué tareas</strong>, ni cómo se mide si las cumplió.</p>
+            <p>Esto no significa que sea ilegal, pero sí que <strong>nadie podría auditarlo</strong>. Por eso CLARA marca este contrato con la señal <span class="signal-pill">S-1 · Objeto vago</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── DATOS ───────────────────────────── -->
+  <section id="datos">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">Los datos</div>
+        <h2 class="section-title">Santander en números <em style="font-style:italic;color:var(--color-minsk-violet)">reales</em>.</h2>
+        <p class="section-lead">
+          Snapshot 2026-05-06 del SECOP II. Estos no son números promocionales: son los que CLARA usa para detectar las señales y calcular comparaciones entre municipios.
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi" data-aos="fade-up" data-aos-delay="0">
+          <div class="kpi-value">
+            <span class="counter" data-target="47128" data-decimals="0" data-format="thousands">0</span>
+          </div>
+          <div class="kpi-label">Contratos en Santander</div>
+          <div class="kpi-detail">197 entidades públicas · 27.412 contratistas únicos</div>
+        </div>
+        <div class="kpi" data-aos="fade-up" data-aos-delay="80">
+          <div class="kpi-value">
+            <span>$</span><span class="counter" data-target="4.41" data-decimals="2">0</span><span class="unit">billones COP</span>
+          </div>
+          <div class="kpi-label">Valor total contratado</div>
+          <div class="kpi-detail">Equivale al presupuesto anual de varios municipios</div>
+        </div>
+        <div class="kpi" data-aos="fade-up" data-aos-delay="160">
+          <div class="kpi-value">
+            <span class="counter" data-target="87.01" data-decimals="2">0</span><span class="unit">%</span>
+          </div>
+          <div class="kpi-label">Prestación de servicios</div>
+          <div class="kpi-detail">41.006 contratos — el formato más opaco del SECOP</div>
+        </div>
+        <div class="kpi" data-aos="fade-up" data-aos-delay="240">
+          <div class="kpi-value">
+            <span class="counter" data-target="667" data-decimals="0" data-format="thousands">0</span>
+          </div>
+          <div class="kpi-label">Contratistas multi-entidad</div>
+          <div class="kpi-detail">Aparecen simultáneamente en 3+ entidades</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card" data-aos="fade-up">
+          <h3>Tipos de contrato — Santander</h3>
+          <p>El 87% son prestación de servicios. Es el formato más usado y el más difícil de fiscalizar.</p>
+          <div class="chart-canvas-wrap"><canvas id="chartTipos"></canvas></div>
+        </div>
+        <div class="chart-card" data-aos="fade-up" data-aos-delay="100">
+          <h3>Modalidad de selección</h3>
+          <p>4 de cada 5 contratos se firman por contratación directa: sin licitación pública.</p>
+          <div class="chart-canvas-wrap"><canvas id="chartModalidad"></canvas></div>
+        </div>
+      </div>
+
+      <div class="data-source">Fuente · SECOP II · datos.gov.co · snapshot 2026-05-06</div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── SEÑALES ───────────────────────────── -->
+  <section id="senales">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">Las 3 señales</div>
+        <h2 class="section-title">CLARA no opina. <em style="font-style:italic;color:var(--color-minsk-violet)">Detecta.</em></h2>
+        <p class="section-lead">
+          Tres patrones que el equipo validó cuantitativamente sobre los 47.128 contratos de Santander. Cuando las tres coinciden en el mismo contrato, CLARA lo prioriza para auditoría ciudadana.
+        </p>
+      </div>
+
+      <div class="signal-grid">
+        <article class="signal-card" data-aos="fade-up">
+          <div class="signal-id">SEÑAL · S-1</div>
+          <div class="signal-icon"><i data-lucide="file-question" style="width:22px;height:22px"></i></div>
+          <h3 class="signal-name">Objeto vago</h3>
+          <p class="signal-desc">El contrato dice <em>"apoyo a la gestión"</em>, <em>"fortalecimiento institucional"</em> o frases similares — sin entregables medibles.</p>
+
+          <div class="signal-example">
+            <span class="ex-label">Detectado en Santander</span>
+            <p class="ex-text">El <strong>87.01%</strong> de los contratos son de prestación de servicios. CLARA escanea su objeto y marca los que no especifican <em>qué</em> se entrega.</p>
+          </div>
+
+          <div class="signal-detail">
+            <div class="signal-detail-inner">
+              <strong>Cómo lo detecta:</strong> match SQL sobre <code>objeto_del_contrato</code> con patrones <code>%apoyo%gesti%n%</code>, <code>%fortalecimiento%institucional%</code>, <code>%servicios%profesionales%apoyo%</code>.
+              <br><br>
+              <strong>Lo que oirías de CLARA:</strong> <em>"Este contrato dice que sirve para 'apoyo a la gestión'. En lenguaje normal eso significa que NO se sabe qué se contrató ni cómo verificar si se cumplió."</em>
+            </div>
+          </div>
+
+          <button class="signal-toggle" type="button">
+            Ver cómo se detecta
+            <i data-lucide="chevron-down" class="chev" style="width:16px;height:16px"></i>
+          </button>
+        </article>
+
+        <article class="signal-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="signal-id">SEÑAL · S-2</div>
+          <div class="signal-icon"><i data-lucide="users" style="width:22px;height:22px"></i></div>
+          <h3 class="signal-name">Contratista en múltiples entidades</h3>
+          <p class="signal-desc">La misma empresa o persona aparece simultáneamente en 3 o más entidades públicas. No siempre es ilegal — siempre vale la pena preguntar.</p>
+
+          <div class="signal-example">
+            <span class="ex-label">Caso real · Santander</span>
+            <p class="ex-text"><strong>Cooperativa Integral CTA</strong> — 51 contratos en 47 entidades distintas. <strong>Servicios Integrados CTA</strong> — 59 / 18. <strong>Jairo Osorio Caballero</strong> — 66 / 21.</p>
+          </div>
+
+          <div class="signal-detail">
+            <div class="signal-detail-inner">
+              <strong>Cómo lo detecta:</strong> <code>GROUP BY documento_proveedor HAVING COUNT(DISTINCT nit_entidad) ≥ 3</code> sobre el snapshot vivo.
+              <br><br>
+              <strong>Total marcado:</strong> 667 contratistas distintos cumplen el patrón en Santander. CLARA cruza con RUES para validar la naturaleza jurídica.
+            </div>
+          </div>
+
+          <button class="signal-toggle" type="button">
+            Ver cómo se detecta
+            <i data-lucide="chevron-down" class="chev" style="width:16px;height:16px"></i>
+          </button>
+        </article>
+
+        <article class="signal-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="signal-id">SEÑAL · S-3</div>
+          <div class="signal-icon"><i data-lucide="trending-up" style="width:22px;height:22px"></i></div>
+          <h3 class="signal-name">Sobrecostos vs vecinos</h3>
+          <p class="signal-desc">Tu municipio paga más que un municipio similar del mismo departamento por el mismo tipo de contrato. CLARA muestra la diferencia en pesos y porcentaje.</p>
+
+          <div class="signal-example">
+            <span class="ex-label">Cómo lo verías</span>
+            <p class="ex-text">"Tu alcaldía paga <strong>$X promedio</strong>. El vecino paga <strong>$Y</strong>. Diferencia <strong>+Z%</strong>. Si los dos contratan lo mismo, deberías saber por qué."</p>
+          </div>
+
+          <div class="signal-detail">
+            <div class="signal-detail-inner">
+              <strong>Cómo lo detecta:</strong> compara <code>AVG(valor_del_contrato)</code> agrupando por <code>nombre_entidad</code> y filtrando por <code>tipo_de_contrato + departamento</code>. Marca outliers contra el percentil 75 de los vecinos.
+              <br><br>
+              <strong>Output ciudadano:</strong> CLARA genera el comparativo en pesos absolutos + un derecho de petición pre-llenado con los datos del contrato sospechoso.
+            </div>
+          </div>
+
+          <button class="signal-toggle" type="button">
+            Ver cómo se detecta
+            <i data-lucide="chevron-down" class="chev" style="width:16px;height:16px"></i>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── CÓMO FUNCIONA ───────────────────────────── -->
+  <section id="flujo">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">Cómo funciona</div>
+        <h2 class="section-title">Cuatro pasos. <em style="font-style:italic;color:var(--color-minsk-violet)">Cero jerga.</em></h2>
+        <p class="section-lead">
+          CLARA es un orquestador agentic: no es un solo prompt — es un equipo de sub-agentes especializados que se reparten la tarea de leer el contrato, traducirlo, compararlo con datos vivos y armar tu siguiente paso.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="step" data-aos="fade-up">
+          <div class="step-num">1</div>
+          <i data-lucide="message-circle-question" class="step-icon"></i>
+          <div class="step-tag">// preguntar</div>
+          <h3 class="step-name">Preguntar</h3>
+          <p class="step-desc">Escribís un NIT, el nombre de tu alcaldía, o "mi municipio". CLARA arranca desde lo que vos sepas — no necesita jerga.</p>
+        </div>
+        <div class="step" data-aos="fade-up" data-aos-delay="100">
+          <div class="step-num">2</div>
+          <i data-lucide="languages" class="step-icon"></i>
+          <div class="step-tag">// entender</div>
+          <h3 class="step-name">Entender</h3>
+          <p class="step-desc">El sub-agente Traductor reescribe el contrato en español plano. Subraya las partes sospechosas con una de las 3 señales.</p>
+        </div>
+        <div class="step" data-aos="fade-up" data-aos-delay="200">
+          <div class="step-num">3</div>
+          <i data-lucide="bar-chart-3" class="step-icon"></i>
+          <div class="step-tag">// comparar</div>
+          <h3 class="step-name">Comparar</h3>
+          <p class="step-desc">El sub-agente Analizador lo cruza con datos vivos del SECOP: ¿este valor es normal? ¿este contratista aparece en otras entidades?</p>
+        </div>
+        <div class="step" data-aos="fade-up" data-aos-delay="300">
+          <div class="step-num">4</div>
+          <i data-lucide="megaphone" class="step-icon"></i>
+          <div class="step-tag">// actuar</div>
+          <h3 class="step-name">Actuar</h3>
+          <p class="step-desc">El sub-agente Recomendador genera un derecho de petición personalizado y la ruta concreta de veeduría ciudadana.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── PERSONAS ───────────────────────────── -->
+  <section id="personas">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">Para quién</div>
+        <h2 class="section-title">CLARA es para <em style="font-style:italic;color:var(--color-minsk-violet)">cualquiera</em> que paga impuestos.</h2>
+        <p class="section-lead">
+          No es un dashboard para auditores ni un chatbot genérico. Es una herramienta de explicación + acción, para personas que no leen contratos públicos por hobby.
+        </p>
+      </div>
+
+      <div class="persona-grid">
+        <article class="persona" data-aos="fade-up">
+          <div class="persona-avatar">M</div>
+          <h3 class="persona-name">María</h3>
+          <div class="persona-role">Vendedora · Plaza de Bucaramanga</div>
+          <p class="persona-quote">"Pago el predial cada año. ¿Por qué mi calle sigue sin pavimentar?"</p>
+          <p class="persona-need">CLARA le muestra qué contrató su alcaldía con esa plata, en lenguaje que entiende, sin tener que leer 84 campos del SECOP.</p>
+        </article>
+
+        <article class="persona" data-aos="fade-up" data-aos-delay="100">
+          <div class="persona-avatar b">C</div>
+          <h3 class="persona-name">Carlos</h3>
+          <div class="persona-role">Líder comunal · Floridablanca</div>
+          <p class="persona-quote">"Quiero fiscalizar pero el SECOP es jerga jurídica que no entiendo."</p>
+          <p class="persona-need">CLARA le entrega el contrato traducido + la comparación con municipios vecinos + el derecho de petición listo para firmar.</p>
+        </article>
+
+        <article class="persona" data-aos="fade-up" data-aos-delay="200">
+          <div class="persona-avatar c">E</div>
+          <h3 class="persona-name">Estudiante</h3>
+          <div class="persona-role">Universidad pública · Santander</div>
+          <p class="persona-quote">"Quiero denunciar algo que vi, pero no sé leer un contrato público."</p>
+          <p class="persona-need">CLARA le ahorra el trabajo de aprender derecho administrativo: le dice qué pasa, qué significa, y qué puede hacer al respecto.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── FOOTER ───────────────────────────── -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">
+            <img src="escudo.png" alt="Escudo de Colombia" />
+            <span class="footer-brand-name">CLARA</span>
+          </div>
+          <p class="footer-tag">"No tomamos decisiones. No juzgamos. Te ayudamos a entender — y te damos herramientas para actuar."</p>
+          <p class="footer-mission">Contratos en Lenguaje Real y Abierto. Construido con datos exclusivamente públicos del Estado colombiano: SECOP II, RUES y datos.gov.co.</p>
+        </div>
+
+        <div>
+          <div class="team-title">Equipo Syntax Error</div>
+          <div class="team-grid">
+            <div class="team-member">
+              <p class="team-name">Nathalia Quintero</p>
+              <p class="team-role">Frontend · Design system & A11y</p>
+            </div>
+            <div class="team-member">
+              <p class="team-name">Nicolás Moreno</p>
+              <p class="team-role">Backend · Capitán & Orquestador</p>
+            </div>
+            <div class="team-member">
+              <p class="team-name">Paula Saavedra</p>
+              <p class="team-role">Frontend · Integración API & E2E</p>
+            </div>
+            <div class="team-member">
+              <p class="team-name">Andre Julián</p>
+              <p class="team-role">Backend · Tools & sub-agentes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="badge">Hackathon Colombia 5.0 · Day 2</span>
+        <span>Reto · GobIA Auditor SECOP II</span>
+        <span>Bucaramanga · 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ───────────────────────────── SCRIPTS ───────────────────────────── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles-slim@2.12.0/tsparticles.slim.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    // ───────────── Lucide icons ─────────────
+    if (window.lucide) lucide.createIcons();
+
+    // ───────────── Nav scroll + mobile toggle ─────────────
+    const nav = document.getElementById('nav');
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    const onScroll = () => {
+      if (window.scrollY > 24) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // ───────────── AOS ─────────────
+    AOS.init({
+      duration: 700,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 60,
+      disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    });
+
+    // ───────────── Typed.js hero ─────────────
+    new Typed('#typed', {
+      strings: [
+        '¿En qué se gasta tu plata?',
+        '¿Quién contrata en tu municipio?',
+        '¿Por qué tu calle sigue sin pavimentar?',
+        '¿En qué se gasta tu plata?',
+      ],
+      typeSpeed: 55,
+      backSpeed: 25,
+      backDelay: 2400,
+      startDelay: 500,
+      loop: true,
+      smartBackspace: true,
+      cursorChar: '',
+      onBegin: () => { document.getElementById('cursor').style.display = 'inline-block'; },
+    });
+
+    // ───────────── tsParticles (sutil) ─────────────
+    if (window.tsParticles) {
+      tsParticles.load('tsparticles', {
+        fpsLimit: 60,
+        background: { color: 'transparent' },
+        particles: {
+          number: { value: 38, density: { enable: true, area: 900 } },
+          color: { value: ['#473982', '#9e91d6', '#6f63b7'] },
+          opacity: { value: { min: 0.08, max: 0.28 } },
+          size: { value: { min: 1, max: 2.5 } },
+          move: { enable: true, speed: 0.35, direction: 'none', random: true, outModes: { default: 'out' } },
+          links: {
+            enable: true,
+            distance: 140,
+            color: '#9e91d6',
+            opacity: 0.10,
+            width: 1,
+          },
+        },
+        interactivity: {
+          events: {
+            onHover: { enable: true, mode: 'grab' },
+            resize: true,
+          },
+          modes: { grab: { distance: 160, links: { opacity: 0.25 } } },
+        },
+        detectRetina: true,
+      });
+    }
+
+    // ───────────── Counters (GSAP ScrollTrigger) ─────────────
+    gsap.registerPlugin(ScrollTrigger);
+
+    const formatNumber = (val, decimals, format) => {
+      if (format === 'thousands') {
+        return Math.round(val).toLocaleString('es-CO');
+      }
+      return val.toFixed(decimals);
+    };
+
+    document.querySelectorAll('.counter').forEach(el => {
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const format = el.dataset.format || '';
+      const obj = { val: 0 };
+
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => {
+          gsap.to(obj, {
+            val: target,
+            duration: 1.6,
+            ease: 'power2.out',
+            onUpdate: () => { el.textContent = formatNumber(obj.val, decimals, format); },
+            onComplete: () => { el.textContent = formatNumber(target, decimals, format); },
+          });
+        },
+      });
+    });
+
+    // ───────────── Charts ─────────────
+    const violet = '#473982';
+    const violetLight = '#9e91d6';
+    const violetWash = 'rgba(71, 57, 130, 0.08)';
+    const ink = '#01011b';
+    const muted = '#717a94';
+    const slate = '#dbd7da';
+
+    Chart.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
+    Chart.defaults.font.size = 12;
+    Chart.defaults.color = muted;
+
+    // Tipos de contrato (donut)
+    const ctxTipos = document.getElementById('chartTipos');
+    if (ctxTipos) {
+      new Chart(ctxTipos, {
+        type: 'doughnut',
+        data: {
+          labels: ['Prestación de servicios', 'Otros tipos'],
+          datasets: [{
+            data: [87.01, 12.99],
+            backgroundColor: [violet, '#ecedf2'],
+            borderColor: '#fffcfc',
+            borderWidth: 4,
+            hoverOffset: 8,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          animation: { animateRotate: true, duration: 1400, easing: 'easeOutQuart' },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 10, boxHeight: 10, padding: 16, color: ink, font: { size: 12, weight: '500' } },
+            },
+            tooltip: {
+              backgroundColor: ink,
+              titleColor: '#fffcfc',
+              bodyColor: '#fffcfc',
+              padding: 12,
+              borderColor: violet,
+              borderWidth: 1,
+              displayColors: false,
+              callbacks: { label: (c) => ` ${c.label}: ${c.parsed}%` },
+            },
+          },
+        },
+      });
+    }
+
+    // Modalidad (horizontal bar)
+    const ctxMod = document.getElementById('chartModalidad');
+    if (ctxMod) {
+      new Chart(ctxMod, {
+        type: 'bar',
+        data: {
+          labels: ['Contratación Directa', 'Otras modalidades'],
+          datasets: [{
+            data: [79.08, 20.92],
+            backgroundColor: [violet, violetLight],
+            borderRadius: 4,
+            borderSkipped: false,
+            barThickness: 36,
+          }],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 1400, easing: 'easeOutQuart' },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: slate, drawBorder: false },
+              ticks: { callback: (v) => v + '%', color: muted, font: { size: 11 } },
+            },
+            y: {
+              grid: { display: false, drawBorder: false },
+              ticks: { color: ink, font: { size: 13, weight: '500' } },
+            },
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: ink,
+              titleColor: '#fffcfc',
+              bodyColor: '#fffcfc',
+              padding: 12,
+              borderColor: violet,
+              borderWidth: 1,
+              displayColors: false,
+              callbacks: { label: (c) => ` ${c.parsed.x}% de los contratos` },
+            },
+          },
+        },
+      });
+    }
+
+    // ───────────── Signal cards toggle ─────────────
+    document.querySelectorAll('.signal-card').forEach(card => {
+      const toggle = card.querySelector('.signal-toggle');
+      card.addEventListener('click', () => {
+        const opened = card.classList.toggle('open');
+        toggle.childNodes[0].nodeValue = opened ? 'Ocultar detalle ' : 'Ver cómo se detecta ';
+      });
+    });
+
+    // ───────────── Hero glow parallax (subtle) ─────────────
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.to('.hero-glow', {
+        yPercent: 20,
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.8 },
+      });
+      gsap.to('.hero-glow.alt', { yPercent: -15, scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
+    }
+  </script>
+</body>
+</html>

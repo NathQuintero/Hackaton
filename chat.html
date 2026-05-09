@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CLARA · Asistente — Contratos del SECOP en lenguaje plano</title>
+  <meta name="description" content="Conversá con CLARA. Buscá contratos del SECOP II, entendelos en español plano y descubrí señales de alerta paso a paso." />
+
+  <!-- Google Fonts (Hex design system) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,200;0,300;0,400;0,500;1,200&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- CLARA tokens + chat styles -->
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/chat.css" />
+</head>
+<body class="chat-body">
+
+  <!-- ───────────────────────────── HEADER ───────────────────────────── -->
+  <header class="chat-header" id="chatHeader">
+    <div class="chat-header-inner">
+      <a href="index.html" class="brand chat-brand" aria-label="Volver a la landing de CLARA">
+        <img src="escudo.png" alt="" />
+        <span class="brand-name">CLARA</span>
+        <span class="brand-tag">Asistente ciudadano</span>
+      </a>
+
+      <div class="chat-header-actions">
+        <button class="icon-btn" id="resetChat" type="button" aria-label="Empezar de nuevo" title="Empezar de nuevo">
+          <i data-lucide="refresh-cw" style="width:18px;height:18px"></i>
+        </button>
+        <a href="index.html" class="btn-ghost compact">
+          <i data-lucide="arrow-left" style="width:14px;height:14px"></i>
+          Volver
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ───────────────────────────── SHELL ───────────────────────────── -->
+  <main class="chat-shell" id="chatShell">
+
+    <!-- ───── PANE IZQUIERDO · conversación ───── -->
+    <section class="chat-pane" aria-label="Conversación con CLARA">
+
+      <!-- Welcome (se oculta cuando arranca la conversación) -->
+      <div class="chat-welcome" id="chatWelcome">
+        <div class="welcome-eyebrow">
+          <span class="dot">C</span>
+          Hablá con CLARA
+        </div>
+        <h1 class="welcome-title">¿Qué contrato del SECOP querés <em>entender</em>?</h1>
+        <p class="welcome-sub">
+          Escribí en tus palabras — el nombre de tu alcaldía, un tema (transporte escolar, alimentación, infraestructura), o un NIT. CLARA busca contratos relacionados, te explica qué dicen, y si querés, los analiza a fondo.
+        </p>
+
+        <div class="welcome-chips" id="welcomeChips">
+          <button class="chip" type="button" data-prompt="Contratos de apoyo a la gestión en San Gil">
+            <i data-lucide="briefcase" style="width:14px;height:14px"></i>
+            Apoyo a la gestión · San Gil
+          </button>
+          <button class="chip" type="button" data-prompt="Alimentación escolar PAE en Bucaramanga">
+            <i data-lucide="utensils" style="width:14px;height:14px"></i>
+            Alimentación escolar · Bucaramanga
+          </button>
+          <button class="chip" type="button" data-prompt="Transporte escolar rural en Floridablanca">
+            <i data-lucide="bus" style="width:14px;height:14px"></i>
+            Transporte escolar · Floridablanca
+          </button>
+        </div>
+      </div>
+
+      <!-- Stream de mensajes -->
+      <div class="chat-stream" id="chatStream" aria-live="polite" aria-atomic="false"></div>
+
+      <!-- Input -->
+      <form class="chat-input-form" id="chatForm" autocomplete="off">
+        <div class="chat-input-wrap">
+          <textarea
+            id="chatInput"
+            class="chat-input"
+            rows="1"
+            placeholder="Preguntale algo a CLARA…"
+            aria-label="Mensaje para CLARA"
+          ></textarea>
+          <button type="submit" class="chat-send" id="chatSend" aria-label="Enviar mensaje" disabled>
+            <i data-lucide="arrow-up" style="width:18px;height:18px"></i>
+          </button>
+        </div>
+        <p class="chat-disclaimer">
+          CLARA no toma decisiones ni juzga. Te explica los contratos públicos en lenguaje plano y te muestra señales de alerta basadas en datos del SECOP II.
+        </p>
+      </form>
+    </section>
+
+    <!-- ───── PANE DERECHO · contrato seleccionado ───── -->
+    <aside class="panel-pane" id="panelPane" aria-label="Detalle del contrato seleccionado">
+
+      <!-- Empty state -->
+      <div class="panel-empty" id="panelEmpty">
+        <div class="panel-empty-icon">
+          <i data-lucide="file-search" style="width:32px;height:32px"></i>
+        </div>
+        <h2 class="panel-empty-title">Acá vas a ver el contrato</h2>
+        <p class="panel-empty-text">
+          Cuando elijas uno de los contratos que CLARA encuentre, vas a ver acá su información completa del SECOP — exactamente como aparece en la base — y sus hallazgos.
+        </p>
+        <ul class="panel-empty-steps">
+          <li><span>1</span>Preguntá lo que te interese</li>
+          <li><span>2</span>Elegí un contrato de la lista</li>
+          <li><span>3</span>Vela acá en su forma original</li>
+          <li><span>4</span>CLARA te lo traduce y analiza</li>
+        </ul>
+      </div>
+
+      <!-- Contract view (lo llena chat-ui.js) -->
+      <div class="panel-contract" id="panelContract" hidden></div>
+    </aside>
+
+  </main>
+
+  <!-- ───────────────────────────── SCRIPTS ───────────────────────────── -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Datos + API simulada (luego se reemplaza por backend real) -->
+  <script src="assets/js/mock-data.js"></script>
+
+  <!-- Chat -->
+  <script src="assets/js/chat-ui.js"></script>
+  <script src="assets/js/chat.js"></script>
+</body>
+</html>

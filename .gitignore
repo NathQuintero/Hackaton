@@ -1,0 +1,78 @@
+# ============================================================
+# .gitignore — repo CLARA · Hackaton Colombia 5.0
+# ============================================================
+
+# ─── Dependencias ───
+node_modules/
+.pnpm-store/
+.yarn/
+
+# ─── Build outputs ───
+.next/
+out/
+dist/
+build/
+.turbo/
+.vercel/
+
+# ─── Caches ───
+.cache/
+.parcel-cache/
+.eslintcache
+*.tsbuildinfo
+next-env.d.ts
+
+# ─── Tests / coverage ───
+coverage/
+.nyc_output/
+
+# ─── Variables de entorno (NUNCA subir) ───
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.production.local
+.env.test.local
+
+# ─── Logs ───
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ─── IDE / Editor ───
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# ─── OS ───
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ─── Archivos temporales / backups ───
+*.tmp
+*.bak
+*.orig
+*~
+
+# ─── OneDrive sync ───
+.OneDriveTemp/
+
+# ─── Lock files de Claude Code (privados de cada dev) ───
+.claude/local/
+.claude/sessions/
+
+# ─── Build artifacts del proyecto Next.js dentro de CLARA-next ───
+CLARA-next/.next/
+CLARA-next/node_modules/
+CLARA-next/out/
+CLARA-next/.turbo/
+CLARA-next/coverage/

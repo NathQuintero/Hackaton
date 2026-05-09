@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CLARA — Contratos en Lenguaje Real y Abierto</title>
+  <meta name="description" content="CLARA traduce los contratos del SECOP a lenguaje que cualquier ciudadano entiende. Hackathon Colombia 5.0 · Equipo Syntax Error." />
+
+  <!-- Google Fonts (substitutes for Hex design system) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,200;0,300;0,400;0,500;1,200&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <!-- CLARA tokens + landing styles -->
+  <link rel="stylesheet" href="assets/css/landing.css" />
+</head>
+<body>
+
+  <!-- ───────────────────────────── NAV ───────────────────────────── -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <img src="escudo.png" alt="Escudo de Colombia" />
+        <span class="brand-name">CLARA</span>
+        <span class="brand-tag">Contratos en Lenguaje Real y Abierto</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+        <i data-lucide="menu" style="width:22px;height:22px;color:var(--color-obsidian-ink)"></i>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#problema">El problema</a>
+        <a href="#datos">Datos</a>
+        <a href="#senales">Señales</a>
+        <a href="#flujo">Cómo funciona</a>
+        <a href="#personas">Para quién</a>
+        <a href="chat.html" class="nav-cta">Hablar con CLARA</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ───────────────────────────── HERO ───────────────────────────── -->
+  <section id="hero">
+    <div id="tsparticles"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow alt"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-eyebrow" data-aos="fade-down" data-aos-delay="50">
+        <span class="dot">C</span>
+        Hackathon Colombia 5.0 · Equipo Syntax Error
+      </div>
+
+      <h1 class="hero-title">
+        <span id="typed"></span><span class="typed-cursor" id="cursor">|</span>
+      </h1>
+
+      <p class="hero-sub" data-aos="fade-up" data-aos-delay="200">
+        <strong>CLARA</strong> traduce los contratos del SECOP a lenguaje que cualquier ciudadano entiende. Te muestra los riesgos, los compara con tus vecinos y te entrega una <em>ruta de acción</em> concreta.
+      </p>
+
+      <div class="hero-actions" data-aos="fade-up" data-aos-delay="350">
+        <a href="chat.html" class="btn-primary">
+          Hablar con CLARA
+          <i data-lucide="message-square" style="width:16px;height:16px"></i>
+        </a>
+        <a href="#problema" class="btn-ghost">
+          Por qué importa
+          <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </a>
+      </div>
+
+      <div class="hero-meta" data-aos="fade-up" data-aos-delay="500">
+        <span>SECOP II en vivo</span>
+        <span>47.128 contratos analizados</span>
+        <span>Santander · Snapshot 2026-05-06</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── PROBLEMA ───────────────────────────── -->
+  <section id="problema">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">El problema</div>
+        <h2 class="section-title">Los contratos públicos están escritos para que <em style="font-style:italic;color:var(--color-minsk-violet)">nadie</em> los entienda.</h2>
+        <p class="section-lead">
+          El SECOP II publica cada contrato del Estado, pero el lenguaje jurídico vuelve invisible lo que pasa con tu plata. CLARA toma el texto crudo y lo reescribe en español plano — sin perder lo importante, marcando lo que vale la pena revisar.
+        </p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="doc-card before" data-aos="fade-right">
+          <span class="doc-tag before">
+            <i data-lucide="file-text" style="width:12px;height:12px"></i>
+            Texto SECOP original
+          </span>
+          <div class="doc-meta">CONTRATO 2026-PS-00712 · Alcaldía Municipal · Modalidad: Contratación Directa</div>
+          <div class="doc-title">Objeto del contrato</div>
+          <div class="legalese">
+            "Prestar servicios <mark>profesionales de apoyo a la gestión</mark> en actividades inherentes al fortalecimiento institucional, acompañamiento técnico y demás <mark>actuaciones que se requieran</mark> por parte de la entidad contratante en el marco del <mark>cumplimiento de los objetivos misionales</mark>, conforme a los lineamientos establecidos por el supervisor designado."
+          </div>
+        </div>
+
+        <div class="compare-arrow" data-aos="zoom-in" data-aos-delay="200">
+          <i data-lucide="arrow-right" style="width:22px;height:22px"></i>
+        </div>
+
+        <div class="doc-card after" data-aos="fade-left">
+          <span class="doc-tag after">
+            <i data-lucide="sparkles" style="width:12px;height:12px"></i>
+            CLARA · lenguaje plano
+          </span>
+          <div class="doc-meta">$48.700.000 COP · 6 meses · 1 contratista</div>
+          <div class="doc-title">Qué pasa con esta plata</div>
+          <div class="plain">
+            <p>La alcaldía contrató a una persona por <strong>$48.7 millones</strong> para "ayudar con tareas de la entidad" — pero el contrato <strong>no dice qué tareas</strong>, ni cómo se mide si las cumplió.</p>
+            <p>Esto no significa que sea ilegal, pero sí que <strong>nadie podría auditarlo</strong>. Por eso CLARA marca este contrato con la señal <span class="signal-pill">S-1 · Objeto vago</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── DATOS ───────────────────────────── -->
+  <section id="datos">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">Los datos</div>
+        <h2 class="section-title">Santander en números <em style="font-style:italic;color:var(--color-minsk-violet)">reales</em>.</h2>
+        <p class="section-lead">
+          Snapshot 2026-05-06 del SECOP II. Estos no son números promocionales: son los que CLARA usa para detectar las señales y calcular comparaciones entre municipios.
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi" data-aos="fade-up" data-aos-delay="0">
+          <div class="kpi-value">
+            <span class="counter" data-target="47128" data-decimals="0" data-format="thousands">0</span>
+          </div>
+          <div class="kpi-label">Contratos en Santander</div>
+          <div class="kpi-detail">197 entidades públicas · 27.412 contratistas únicos</div>
+        </div>
+        <div class="kpi" data-aos="fade-up" data-aos-delay="80">
+          <div class="kpi-value">
+            <span>$</span><span class="counter" data-target="4.41" data-decimals="2">0</span><span class="unit">billones COP</span>
+          </div>
+          <div class="kpi-label">Valor total contratado</div>
+          <div class="kpi-detail">Equivale al presupuesto anual de varios municipios</div>
+        </div>
+        <div class="kpi" data-aos="fade-up" data-aos-delay="160">
+          <div class="kpi-value">
+            <span class="counter" data-target="87.01" data-decimals="2">0</span><span class="unit">%</span>
+          </div>
+          <div class="kpi-label">Prestación de servicios</div>
+          <div class="kpi-detail">41.006 contratos — el formato más opaco del SECOP</div>
+        </div>
+        <div class="kpi" data-aos="fade-up" data-aos-delay="240">
+          <div class="kpi-value">
+            <span class="counter" data-target="667" data-decimals="0" data-format="thousands">0</span>
+          </div>
+          <div class="kpi-label">Contratistas multi-entidad</div>
+          <div class="kpi-detail">Aparecen simultáneamente en 3+ entidades</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card" data-aos="fade-up">
+          <h3>Tipos de contrato — Santander</h3>
+          <p>El 87% son prestación de servicios. Es el formato más usado y el más difícil de fiscalizar.</p>
+          <div class="chart-canvas-wrap"><canvas id="chartTipos"></canvas></div>
+        </div>
+        <div class="chart-card" data-aos="fade-up" data-aos-delay="100">
+          <h3>Modalidad de selección</h3>
+          <p>4 de cada 5 contratos se firman por contratación directa: sin licitación pública.</p>
+          <div class="chart-canvas-wrap"><canvas id="chartModalidad"></canvas></div>
+        </div>
+      </div>
+
+      <div class="data-source">Fuente · SECOP II · datos.gov.co · snapshot 2026-05-06</div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── SEÑALES ───────────────────────────── -->
+  <section id="senales">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">Las 3 señales</div>
+        <h2 class="section-title">CLARA no opina. <em style="font-style:italic;color:var(--color-minsk-violet)">Detecta.</em></h2>
+        <p class="section-lead">
+          Tres patrones que el equipo validó cuantitativamente sobre los 47.128 contratos de Santander. Cuando las tres coinciden en el mismo contrato, CLARA lo prioriza para auditoría ciudadana.
+        </p>
+      </div>
+
+      <div class="signal-grid">
+        <article class="signal-card" data-aos="fade-up">
+          <div class="signal-id">SEÑAL · S-1</div>
+          <div class="signal-icon"><i data-lucide="file-question" style="width:22px;height:22px"></i></div>
+          <h3 class="signal-name">Objeto vago</h3>
+          <p class="signal-desc">El contrato dice <em>"apoyo a la gestión"</em>, <em>"fortalecimiento institucional"</em> o frases similares — sin entregables medibles.</p>
+
+          <div class="signal-example">
+            <span class="ex-label">Detectado en Santander</span>
+            <p class="ex-text">El <strong>87.01%</strong> de los contratos son de prestación de servicios. CLARA escanea su objeto y marca los que no especifican <em>qué</em> se entrega.</p>
+          </div>
+
+          <div class="signal-detail">
+            <div class="signal-detail-inner">
+              <strong>Cómo lo detecta:</strong> match SQL sobre <code>objeto_del_contrato</code> con patrones <code>%apoyo%gesti%n%</code>, <code>%fortalecimiento%institucional%</code>, <code>%servicios%profesionales%apoyo%</code>.
+              <br><br>
+              <strong>Lo que oirías de CLARA:</strong> <em>"Este contrato dice que sirve para 'apoyo a la gestión'. En lenguaje normal eso significa que NO se sabe qué se contrató ni cómo verificar si se cumplió."</em>
+            </div>
+          </div>
+
+          <button class="signal-toggle" type="button">
+            Ver cómo se detecta
+            <i data-lucide="chevron-down" class="chev" style="width:16px;height:16px"></i>
+          </button>
+        </article>
+
+        <article class="signal-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="signal-id">SEÑAL · S-2</div>
+          <div class="signal-icon"><i data-lucide="users" style="width:22px;height:22px"></i></div>
+          <h3 class="signal-name">Contratista en múltiples entidades</h3>
+          <p class="signal-desc">La misma empresa o persona aparece simultáneamente en 3 o más entidades públicas. No siempre es ilegal — siempre vale la pena preguntar.</p>
+
+          <div class="signal-example">
+            <span class="ex-label">Caso real · Santander</span>
+            <p class="ex-text"><strong>Cooperativa Integral CTA</strong> — 51 contratos en 47 entidades distintas. <strong>Servicios Integrados CTA</strong> — 59 / 18. <strong>Jairo Osorio Caballero</strong> — 66 / 21.</p>
+          </div>
+
+          <div class="signal-detail">
+            <div class="signal-detail-inner">
+              <strong>Cómo lo detecta:</strong> <code>GROUP BY documento_proveedor HAVING COUNT(DISTINCT nit_entidad) ≥ 3</code> sobre el snapshot vivo.
+              <br><br>
+              <strong>Total marcado:</strong> 667 contratistas distintos cumplen el patrón en Santander. CLARA cruza con RUES para validar la naturaleza jurídica.
+            </div>
+          </div>
+
+          <button class="signal-toggle" type="button">
+            Ver cómo se detecta
+            <i data-lucide="chevron-down" class="chev" style="width:16px;height:16px"></i>
+          </button>
+        </article>
+
+        <article class="signal-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="signal-id">SEÑAL · S-3</div>
+          <div class="signal-icon"><i data-lucide="trending-up" style="width:22px;height:22px"></i></div>
+          <h3 class="signal-name">Sobrecostos vs vecinos</h3>
+          <p class="signal-desc">Tu municipio paga más que un municipio similar del mismo departamento por el mismo tipo de contrato. CLARA muestra la diferencia en pesos y porcentaje.</p>
+
+          <div class="signal-example">
+            <span class="ex-label">Cómo lo verías</span>
+            <p class="ex-text">"Tu alcaldía paga <strong>$X promedio</strong>. El vecino paga <strong>$Y</strong>. Diferencia <strong>+Z%</strong>. Si los dos contratan lo mismo, deberías saber por qué."</p>
+          </div>
+
+          <div class="signal-detail">
+            <div class="signal-detail-inner">
+              <strong>Cómo lo detecta:</strong> compara <code>AVG(valor_del_contrato)</code> agrupando por <code>nombre_entidad</code> y filtrando por <code>tipo_de_contrato + departamento</code>. Marca outliers contra el percentil 75 de los vecinos.
+              <br><br>
+              <strong>Output ciudadano:</strong> CLARA genera el comparativo en pesos absolutos + un derecho de petición pre-llenado con los datos del contrato sospechoso.
+            </div>
+          </div>
+
+          <button class="signal-toggle" type="button">
+            Ver cómo se detecta
+            <i data-lucide="chevron-down" class="chev" style="width:16px;height:16px"></i>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── CÓMO FUNCIONA ───────────────────────────── -->
+  <section id="flujo">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">Cómo funciona</div>
+        <h2 class="section-title">Cuatro pasos. <em style="font-style:italic;color:var(--color-minsk-violet)">Cero jerga.</em></h2>
+        <p class="section-lead">
+          CLARA es un orquestador agentic: no es un solo prompt — es un equipo de sub-agentes especializados que se reparten la tarea de leer el contrato, traducirlo, compararlo con datos vivos y armar tu siguiente paso.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="step" data-aos="fade-up">
+          <div class="step-num">1</div>
+          <i data-lucide="message-circle-question" class="step-icon"></i>
+          <div class="step-tag">// preguntar</div>
+          <h3 class="step-name">Preguntar</h3>
+          <p class="step-desc">Escribís un NIT, el nombre de tu alcaldía, o "mi municipio". CLARA arranca desde lo que vos sepas — no necesita jerga.</p>
+        </div>
+        <div class="step" data-aos="fade-up" data-aos-delay="100">
+          <div class="step-num">2</div>
+          <i data-lucide="languages" class="step-icon"></i>
+          <div class="step-tag">// entender</div>
+          <h3 class="step-name">Entender</h3>
+          <p class="step-desc">El sub-agente Traductor reescribe el contrato en español plano. Subraya las partes sospechosas con una de las 3 señales.</p>
+        </div>
+        <div class="step" data-aos="fade-up" data-aos-delay="200">
+          <div class="step-num">3</div>
+          <i data-lucide="bar-chart-3" class="step-icon"></i>
+          <div class="step-tag">// comparar</div>
+          <h3 class="step-name">Comparar</h3>
+          <p class="step-desc">El sub-agente Analizador lo cruza con datos vivos del SECOP: ¿este valor es normal? ¿este contratista aparece en otras entidades?</p>
+        </div>
+        <div class="step" data-aos="fade-up" data-aos-delay="300">
+          <div class="step-num">4</div>
+          <i data-lucide="megaphone" class="step-icon"></i>
+          <div class="step-tag">// actuar</div>
+          <h3 class="step-name">Actuar</h3>
+          <p class="step-desc">El sub-agente Recomendador genera un derecho de petición personalizado y la ruta concreta de veeduría ciudadana.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── PERSONAS ───────────────────────────── -->
+  <section id="personas">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">Para quién</div>
+        <h2 class="section-title">CLARA es para <em style="font-style:italic;color:var(--color-minsk-violet)">cualquiera</em> que paga impuestos.</h2>
+        <p class="section-lead">
+          No es un dashboard para auditores ni un chatbot genérico. Es una herramienta de explicación + acción, para personas que no leen contratos públicos por hobby.
+        </p>
+      </div>
+
+      <div class="persona-grid">
+        <article class="persona" data-aos="fade-up">
+          <div class="persona-avatar">M</div>
+          <h3 class="persona-name">María</h3>
+          <div class="persona-role">Vendedora · Plaza de Bucaramanga</div>
+          <p class="persona-quote">"Pago el predial cada año. ¿Por qué mi calle sigue sin pavimentar?"</p>
+          <p class="persona-need">CLARA le muestra qué contrató su alcaldía con esa plata, en lenguaje que entiende, sin tener que leer 84 campos del SECOP.</p>
+        </article>
+
+        <article class="persona" data-aos="fade-up" data-aos-delay="100">
+          <div class="persona-avatar b">C</div>
+          <h3 class="persona-name">Carlos</h3>
+          <div class="persona-role">Líder comunal · Floridablanca</div>
+          <p class="persona-quote">"Quiero fiscalizar pero el SECOP es jerga jurídica que no entiendo."</p>
+          <p class="persona-need">CLARA le entrega el contrato traducido + la comparación con municipios vecinos + el derecho de petición listo para firmar.</p>
+        </article>
+
+        <article class="persona" data-aos="fade-up" data-aos-delay="200">
+          <div class="persona-avatar c">E</div>
+          <h3 class="persona-name">Estudiante</h3>
+          <div class="persona-role">Universidad pública · Santander</div>
+          <p class="persona-quote">"Quiero denunciar algo que vi, pero no sé leer un contrato público."</p>
+          <p class="persona-need">CLARA le ahorra el trabajo de aprender derecho administrativo: le dice qué pasa, qué significa, y qué puede hacer al respecto.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── FOOTER ───────────────────────────── -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">
+            <img src="escudo.png" alt="Escudo de Colombia" />
+            <span class="footer-brand-name">CLARA</span>
+          </div>
+          <p class="footer-tag">"No tomamos decisiones. No juzgamos. Te ayudamos a entender — y te damos herramientas para actuar."</p>
+          <p class="footer-mission">Contratos en Lenguaje Real y Abierto. Construido con datos exclusivamente públicos del Estado colombiano: SECOP II, RUES y datos.gov.co.</p>
+        </div>
+
+        <div>
+          <div class="team-title">Equipo Syntax Error</div>
+          <div class="team-grid">
+            <div class="team-member">
+              <p class="team-name">Nathalia Quintero</p>
+              <p class="team-role">Frontend · Design system & A11y</p>
+            </div>
+            <div class="team-member">
+              <p class="team-name">Nicolás Moreno</p>
+              <p class="team-role">Backend · Capitán & Orquestador</p>
+            </div>
+            <div class="team-member">
+              <p class="team-name">Paula Saavedra</p>
+              <p class="team-role">Frontend · Integración API & E2E</p>
+            </div>
+            <div class="team-member">
+              <p class="team-name">Andre Julián</p>
+              <p class="team-role">Backend · Tools & sub-agentes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="badge">Hackathon Colombia 5.0 · Day 2</span>
+        <span>Reto · GobIA Auditor SECOP II</span>
+        <span>Bucaramanga · 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ───────────────────────────── SCRIPTS (CDN) ───────────────────────────── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles-slim@2.12.0/tsparticles.slim.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CLARA landing logic -->
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>

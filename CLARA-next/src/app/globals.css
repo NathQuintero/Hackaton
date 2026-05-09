@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─────────────────────────────  CLARA · Hex design tokens  ───────────────────────────── */
+@theme inline {
+  /* shadcn semantic mapping (light) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* CLARA · Hex palette (raw) */
+  --color-canvas: #fffcfc;
+  --color-ink: #01011b;
+  --color-eggplant: #31263b;
+  --color-charcoal: #14141c;
+  --color-cement: #717a94;
+  --color-dusk: #43394c;
+  --color-platinum: #ecedf2;
+  --color-slate: #dbd7da;
+  --color-violet: #473982;
+  --color-indigo: #6f63b7;
+  --color-lavender: #9e91d6;
+  --color-rose: #f5c0c0;
+  --color-sunset: #cd5973;
+
+  /* CLARA · fonts (wired via next/font in layout.tsx) */
+  --font-display: var(--font-playfair, "Playfair Display", ui-serif, Georgia, serif);
+  --font-sans: var(--font-inter, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-plex-mono, "IBM Plex Mono", ui-monospace, monospace);
+  --font-meta: var(--font-lato, "Lato", ui-sans-serif, system-ui, sans-serif);
+  --font-heading: var(--font-display);
+
+  /* radii */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* CLARA Hex semantic mapping into shadcn's variable system */
+  --background: #fffcfc;            /* canvas */
+  --foreground: #01011b;            /* obsidian ink */
+  --card: #fffcfc;
+  --card-foreground: #01011b;
+  --popover: #fffcfc;
+  --popover-foreground: #01011b;
+  --primary: #01011b;
+  --primary-foreground: #fffcfc;
+  --secondary: #ecedf2;             /* platinum mist */
+  --secondary-foreground: #14141c;
+  --muted: #ecedf2;
+  --muted-foreground: #717a94;      /* cement */
+  --accent: #473982;                /* minsk violet */
+  --accent-foreground: #fffcfc;
+  --destructive: #cd5973;           /* sunset */
+  --border: #dbd7da;                /* slate */
+  --input: #dbd7da;
+  --ring: #473982;
+  --radius: 0.375rem;
+
+  /* CLARA-specific composite tokens */
+  --shadow-card:
+    rgba(49, 38, 59, 0.22) 0px 0px 0px 1px,
+    rgba(49, 38, 59, 0.09) 0px 103px 103px 0px,
+    rgba(49, 38, 59, 0.10) 0px 26px 57px 0px;
+  --shadow-card-hover:
+    rgba(49, 38, 59, 0.28) 0px 0px 0px 1px,
+    rgba(49, 38, 59, 0.14) 0px 26px 57px 0px;
+  --shadow-violet-ring: rgba(71, 57, 130, 0.18) 0px 0px 0px 4px;
+  --shadow-subtle: rgba(71, 57, 130, 0.12) 0px 0px 0px 1px inset;
+
+  --gradient-violet: linear-gradient(45deg, #473982, #cd5973);
+  --gradient-sunset: linear-gradient(45deg, rgb(205, 160, 165), rgb(49, 38, 59));
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html { scroll-behavior: smooth; }
+  ::selection { background: var(--accent); color: var(--accent-foreground); }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-meta    { font-family: var(--font-meta); }
+
+  .shadow-card        { box-shadow: var(--shadow-card); }
+  .shadow-card-hover  { box-shadow: var(--shadow-card-hover); }
+  .shadow-violet-ring { box-shadow: var(--shadow-violet-ring); }
+  .shadow-subtle      { box-shadow: var(--shadow-subtle); }
+
+  .gradient-violet { background-image: var(--gradient-violet); }
+  .gradient-sunset { background-image: var(--gradient-sunset); }
+
+  .text-gradient-violet {
+    background: var(--gradient-violet);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .container-page { @apply mx-auto w-full max-w-[1200px] px-6; }
+
+  .section-eyebrow {
+    font-family: var(--font-meta);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .display-h {
+    font-family: var(--font-display);
+    font-weight: 200;
+    letter-spacing: -0.024em;
+    line-height: 1.12;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-violet) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--color-violet);
+    border-radius: 9999px;
+  }
+}
+
+@keyframes claraBlink { 50% { opacity: 0; } }
+@keyframes claraFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.clara-cursor { animation: claraBlink 1s infinite; }
+.clara-float  { animation: claraFloat 6s ease-in-out infinite; }
